@@ -58,10 +58,44 @@
     let languageCopy = languages.slice(2, 4)
 
     console.log(languageCopy);
+
+    console.log(languages);
+
+    languages[1] = 'Flutter'
+
+    console.log(languages); //  ['html', 'Flutter', 'python', 'javascript', 'java', 'rust']
+
+    // Task: convert all string values inside the array list below to uppercase:
+    // Array List:  ['html', 'Flutter', 'python', 'javascript', 'java', 'rust']
+    languages = ['html', 'Flutter', 'python', 'javascript', 'java', 'rust','php']
+
+    for (let i = 0; i < languages.length; i++) {
+     
+        languages[i] = languages[i].toUpperCase();
     
+    }
+    
+    console.log(languages); // ['HTML', 'FLUTTER', 'PYTHON', 'JAVASCRIPT', 'JAVA', 'RUST', 'PHP']
+
+
+    languages.splice(1, 2)
+
+    console.log(languages); // ['HTML', 'JAVASCRIPT', 'JAVA', 'RUST', 'PHP']
+    
+    // array.splice() method 
+
+    //remove JAVA and RUST from this array below:
+    languages = ['HTML', 'FLUTTER', 'PYTHON', 'JAVASCRIPT', 'JAVA', 'RUST', 'PHP']
 
     
+    languages.splice(4, 2); 
+    console.log(languages); // Final result:  ['HTML', 'FLUTTER', 'PYTHON', 'JAVASCRIPT', 'PHP']
     
-
+    // languages[2] = 'XML' 
+    // console.log(languages); // Final result:  ['HTML', 'FLUTTER', 'XML', 'JAVASCRIPT', 'PHP']
+    
+    languages.splice(2, 1, 'XML','RUBY')
+    console.log(languages); // Final result:  ['HTML', 'FLUTTER', 'XML','RUBY', 'JAVASCRIPT', 'PHP']
+    
 
 </script>

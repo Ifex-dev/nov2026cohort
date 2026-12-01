@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <div class="">
+        <input type="text" id="num1">
+        <input type="text" id="num2">
+        <div class="">
+            <button onclick="calculate('+')">+</button>
+            <button onclick="calculate('-')">-</button>
+            <button onclick="calculate('*')">x</button>
+            <button onclick="calculate('/')">/</button>
+        </div>
+        <div id="answerField"></div>
+    </div>
+
+
+    
+</body>
+</html>
+<script>
+    function showText(){
+        console.log('This is a text')
+    }
+    showText()
+
+    function addNumber(num1){
+        console.log(2 + num1);
+    }
+
+    addNumber(30)
+
+    function addTwoNumbers(num1,num2){
+        console.log(num1 + num2);
+    }
+
+    addTwoNumbers(30, 10) 
+    addTwoNumbers(50, 100) 
+
+    let numField1 = document.getElementById('num1')
+    let numField2 = document.getElementById('num2')
+
+    function calculate(operator){
+        value1 = +numField1.value
+        value2 = +numField2.value
+        let answer;
+        if(operator === '+'){
+            answer = value1 + value2
+        }else if(operator === '-'){
+            answer = value1 - value2
+        }else if(operator === '/') {
+            answer = value1 / value2
+        }else if(operator === '*'){
+            answer = value1 * value2
+        }
+
+        answerField.innerHTML = answer;
+        
+    }
+</script>

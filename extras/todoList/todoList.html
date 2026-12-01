@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <div class="">
+        <input type="text" id="todoInput"> <button onclick="addTodo()">Add Todo</button>
+        <div id="output">
+
+        </div>
+    </div>
+    
+</body>
+</html>
+
+<script>
+
+    let todoList = []
+
+    function addTodo() {
+
+        let inputField = document.getElementById('todoInput'); // input 
+        let outputField = document.getElementById('output'); // div 
+        let inputValue = inputField.value.trim(); 
+
+        if(inputValue){
+            
+            todoList.push(inputValue)
+
+            outputField.innerHTML = ''
+
+            for(let i = 0; i < todoList.length; i++){
+                let sn = i + 1
+                // outputField.innerHTML += sn + '. ' + todoList[i]+'<button>Edit</button><button>Delete</button><br>'; 
+                outputField.innerHTML += `${sn} ${todoList[i]}  
+                  <button>Edit</button>
+                  <button>Delete</button>
+                  <br>
+               `; 
+            }
+
+        }else{
+            alert('Please enter a valid input')
+        }
+
+
+
+
+    }
+
+</script>
