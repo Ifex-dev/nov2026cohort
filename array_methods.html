@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <input type="text" id="addItem"> <button onclick="addItem()">Add Item</button>
+    <div id="output"></div>
+    
+</body>
+</html>
+<script>
+
+
+    let array = [];
+    
+    function addItem() {
+        
+        let outputField = document.getElementById('output')
+        let inputField = document.getElementById('addItem')
+        let inputValue = inputField.value
+
+        array.push(inputValue); 
+
+         outputField.innerHTML = ''
+
+        for(let i = 0; i < array.length; i++){
+            
+            outputField.innerHTML += array[i] + '<br>';
+        }
+
+}
+
+
+
+/// Array Methods ................................ 
+
+// length, push(), unshift(), shift(), pop(), indexOf(), lastIndex()
+//  - toString
+    // - join
+    // - slice
+    // - splice
+
+    let languages = ['html','php','python','javascript','java','rust']
+
+    console.log(languages);
+    console.log(languages.toString());
+
+    console.log(languages.join());
+
+    console.log(languages.join('<br>'));
+    console.log(languages.join(' '));
+
+
+    let languageCopy = languages.slice(2, 4)
+
+    console.log(languageCopy);
+    
+
+    
+    
+
+
+</script>

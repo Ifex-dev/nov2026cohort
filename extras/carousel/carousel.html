@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .images > img {
+            width: 300px; 
+            height: 250px;
+        }
+        .button > button {
+            border:none; 
+            background-color: rebeccapurple;
+            color: white; 
+            border-radius: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="output">
+        <div class="images" id="slide_area">
+            
+        </div>
+        <div class="button">
+            <button onclick="prev()">Prev</button>
+            <button onclick="next()">Next</button>
+        </div>
+    </div>
+    
+</body>
+</html>
+<script>
+
+let images = ['list-1','list-2','list-3','list-4']; 
+let counter = 0; 
+
+let slideArea = document.getElementById('slide_area');
+
+slideArea.innerHTML =  `<img src="images/${images[counter]}.jpg" alt="">`
+
+    console.log(counter);
+
+function prev() {
+
+    counter--; 
+
+    if(counter < 0){
+        counter = images.length - 1
+    }
+
+    slideArea.innerHTML =  `<img src="images/${images[counter]}.jpg" alt="">`
+    console.log(counter); 
+
+}
+function next() {
+
+    counter++; 
+
+    if(counter > images.length - 1){
+        counter = 0
+    }
+
+    slideArea.innerHTML =  `<img src="images/${images[counter]}.jpg" alt="">`
+    console.log(counter); 
+
+}
+
+
+
+
+
+    
+</script>
