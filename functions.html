@@ -62,4 +62,49 @@
         answerField.innerHTML = answer;
         
     }
+
+    function showUser(){
+        return 'ade'
+    }
+
+    let value = showUser(); 
+
+    console.log(value);
+
+    function addNumbers(num1, num2){
+        return num1 + num2
+    }
+
+    let total = addNumbers(30, 35) 
+    let total2 = addNumbers('ade', 35) 
+
+    console.log(total2); // 
+
+    // Calling a function immediately
+    // (function showText() {
+    //     console.log(50);
+    // })()
+
+    // Global scope and Local scope (block scope, function scope)
+
+    showText()
+    function showText() {
+        console.log(50);
+    }
+
+    // Global and block scope
+
+    let number = 10; 
+
+    if(true){
+        let number =  30
+        console.log(number);
+        
+    }else{
+        
+        console.log(number);
+    }
+
+    console.log(number);
+    
 </script>

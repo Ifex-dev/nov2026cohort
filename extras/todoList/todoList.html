@@ -19,37 +19,85 @@
 
 <script>
 
+    let outputField = document.getElementById('output'); // div 
     let todoList = []
 
     function addTodo() {
 
         let inputField = document.getElementById('todoInput'); // input 
-        let outputField = document.getElementById('output'); // div 
         let inputValue = inputField.value.trim(); 
+        inputField.value = ''
 
         if(inputValue){
             
             todoList.push(inputValue)
 
-            outputField.innerHTML = ''
-
-            for(let i = 0; i < todoList.length; i++){
-                let sn = i + 1
-                // outputField.innerHTML += sn + '. ' + todoList[i]+'<button>Edit</button><button>Delete</button><br>'; 
-                outputField.innerHTML += `${sn} ${todoList[i]}  
-                  <button>Edit</button>
-                  <button>Delete</button>
-                  <br>
-               `; 
-            }
+            refreshContent()
 
         }else{
             alert('Please enter a valid input')
         }
+    }
 
+    function editTodo(index) {
+       let newTodo = prompt('Edit this todo', todoList[index])
 
+    //    if(newTodo === null){
+    //      alert('You cancelled this operation')
+    //    }else if(newTodo.trim() === ''){
+    //         alert('You cannot submit an empty todo list')
+    //    }else{
+    //      newTodo = newTodo.trim(); 
 
+    //    }
+       if(newTodo === null){
+         alert('You cancelled this operation')
+       }else{
+          newTodo = newTodo.trim() ; 
+
+          if(newTodo){
+
+            if(newTodo ===todoList[index]){
+                alert('no changes made')
+            }else{
+                todoList[index] = newTodo
+                
+                refreshContent()
+            }
+
+          }else{
+            alert('You cannot submit an empty todo list')
+          }
+       }
 
     }
+
+    function refreshContent() {
+        outputField.innerHTML = ''
+
+        for(let i = 0; i < todoList.length; i++){
+            let sn = i + 1
+            // outputField.innerHTML += sn + '. ' + todoList[i]+'<button>Edit</button><button>Delete</button><br>'; 
+            outputField.innerHTML += `${sn} ${todoList[i]}  
+                <button onclick="editTodo(${i})">Edit</button>
+                <button onclick="deleteTodo(${i})">Delete</button>
+                <br>
+            `; 
+        }
+    }
+
+    function deleteTodo(index) {
+
+        let permitted = confirm('Are you sure you want to delete')
+
+        if(permitted){
+            todoList.splice(index, 1); 
+            refreshContent()
+        }else{
+            alert('You cancelled this operation')
+        }
+
+    }
+
 
 </script>
